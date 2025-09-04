@@ -39,5 +39,3 @@ Matplotlib
 Code base.ipynb – Main Jupyter notebook containing the data generation and visualization code.
 Developed by Atinuke Adaeze Abson
 MSc Data Science, Digital Transformation & Automation Specialist
-
-Would you like this README saved as a .md file so you can directly upload it to your GitHub repo? 
