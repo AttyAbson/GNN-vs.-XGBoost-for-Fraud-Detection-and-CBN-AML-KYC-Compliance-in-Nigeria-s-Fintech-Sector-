@@ -1,41 +1,45 @@
-Nigerian Transaction Dataset Simulator & Feature Engineering
+**Comparative Analysis of GNN and XGBoost for Blockchain Fraud Detection (Nigeria Fintech / CBN AML–KYC)**
+This project investigates how Graph Neural Networks (GNN) and XGBoost can be used to improve fraud detection on blockchain transactions, with a focus on Nigeria’s fintech and CBN AML/KYC compliance.
 
-This repository contains a Jupyter Notebook that generates a synthetic dataset of 30,000 Nigerian financial transactions and performs feature engineering for potential use in fraud detection, financial modeling, or network-based transaction analysis.
+**Project Overview**
 
-📌 Project Description
+Domain: Blockchain fraud detection / AML monitoring
 
-This notebook:
+Context: Nigerian fintech ecosystem, synthetic but regulation-inspired data
 
-Generates a synthetic transaction dataset representing Nigerian banking activity across various states.
+Core question: Which approach is more effective and practical for transaction monitoring – GNN or XGBoost, enhanced with anomaly detection and RL?
 
-Simulates fields like:
+**Data & Setup**
 
-Transaction ID
+~30,000 synthetic blockchain-style transactions (legit vs suspicious).
 
-Sender/receiver account age
+Features reflect real AML patterns: burstiness, mixer usage, stablecoins, CBDC, KYC tiers, etc.
 
-Inflow/outflow amounts
+Transactions modelled as a graph: accounts = nodes, transfers = edges.
 
-In-degree/out-degree of accounts (graph-based features)
+**Methods**
 
-Burstiness
+XGBoost on engineered tabular features.
 
-Exchange cluster membership
+GNN (GCN) on the transaction graph for relational patterns.
 
-Prepares data suitable for use in machine learning tasks (e.g., fraud classification, transaction risk scoring).
+Anomaly detection (e.g. Isolation Forest) adds anomaly scores.
 
-🛠️ Technologies Used
+Reinforcement Learning (DQN) tunes decision thresholds / flagging policy.
 
-Python 3
+**Key Findings**
 
-NumPy
+Base GNN: very strong fraud detection (high recall & precision), best at multi-hop laundering patterns.
 
-Pandas
+Base XGBoost: conservative (few false positives) but misses many fraud cases.
+XGBoost + anomaly detection + RL: reaches near-perfect performance with lower compute cost and better explainability (SHAP).
 
-Matplotlib
+GNN remains powerful for complex network analysis, but heavier to deploy at scale.
 
-📁 Files Included
+**Practical Insight**
 
-Code base.ipynb – Main Jupyter notebook containing the data generation and visualization code.
-Developed by Atinuke Adaeze Abson
-MSc Data Science, Digital Transformation & Automation Specialist
+Recommended hybrid architecture:
+
+XGBoost + RL for scalable first-line screening.
+
+GNN for deep investigation of high-risk clusters and complex fraud rings.
